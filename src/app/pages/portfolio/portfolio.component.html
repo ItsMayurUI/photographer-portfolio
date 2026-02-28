@@ -1,0 +1,66 @@
+<section class="section-padding text-white">
+  <div class="container text-center">
+
+    <h2 class="mb-5">
+      Our <span class="gold-text">Portfolio</span>
+    </h2>
+
+    <!-- Filter Buttons -->
+    <div class="mb-4">
+  <button class="btn me-2 mb-2"
+          [ngClass]="selectedCategory === 'all' ? 'btn-gold' : 'btn-outline-light'"
+          (click)="filterCategory('all')">All</button>
+
+  <button class="btn me-2 mb-2"
+          [ngClass]="selectedCategory === 'wedding' ? 'btn-gold' : 'btn-outline-light'"
+          (click)="filterCategory('wedding')">Wedding</button>
+
+  <button class="btn me-2 mb-2"
+          [ngClass]="selectedCategory === 'prewedding' ? 'btn-gold' : 'btn-outline-light'"
+          (click)="filterCategory('prewedding')">Pre-Wedding</button>
+
+  <button class="btn me-2 mb-2"
+          [ngClass]="selectedCategory === 'event' ? 'btn-gold' : 'btn-outline-light'"
+          (click)="filterCategory('event')">Events</button>
+
+  <button class="btn me-2 mb-2"
+          [ngClass]="selectedCategory === 'baby' ? 'btn-gold' : 'btn-outline-light'"
+          (click)="filterCategory('baby')">Maternity / Baby</button>
+</div>
+
+<!-- Portfolio Grid -->
+    <div class="row g-3">
+        <div class="col-md-4"
+     *ngFor="let item of filteredItems">
+
+        <div class="portfolio-item"
+       data-bs-toggle="modal"
+       data-bs-target="#imageModal"
+       (click)="openImage(item.image)">
+       
+        <img [src]="item.image"
+         class="img-fluid"
+         [alt]="item.category">
+        </div>
+
+        </div> 
+    </div>
+
+  </div>
+</section>
+
+<!-- Image Modal -->
+<div class="modal fade" id="imageModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered modal-lg">
+    <div class="modal-content bg-dark text-white">
+      <div class="modal-body text-center">
+        <img [src]="selectedImage" class="img-fluid">
+      </div>
+      <div class="modal-footer border-0 justify-content-center">
+        <button type="button" class="btn btn-gold" data-bs-dismiss="modal">
+          Close
+        </button>
+      </div>
+    </div>
+  </div>
+</div>
